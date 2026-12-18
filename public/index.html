@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service overview · Pulse</title>
+  <link rel="icon" href="./pulse.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><img src="./pulse.svg" width="33" height="33" alt="">Pulse</div>
+      <div class="actions">
+        <button id="notes" class="quiet" disabled><i data-icon="info"></i>Data notes</button>
+        <button id="export" class="bordered" disabled><i data-icon="download"></i>Export CSV</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="bar title">
+      <h1>Service overview</h1>
+      <div class="filters">
+        <label class="bordered select"><i data-icon="layers"></i>
+          <select id="service" aria-label="Filter by service" disabled><option value="">All services</option></select>
+          <i data-icon="down"></i>
+        </label>
+        <button id="calendar" class="bordered" disabled><i data-icon="calendar"></i><span id="range">Date range</span><i data-icon="down"></i></button>
+      </div>
+    </div>
+    <div id="status" role="status">Loading service data…</div>
+    <div id="dashboard" hidden>
+      <div id="cards" class="cards"></div>
+      <div class="panels">
+        <section class="panel">
+          <div class="bar chart-heading">
+            <h2>Daily trend</h2>
+            <div class="tabs" aria-label="Trend metric" role="group">
+              <button data-key="requests">Requests</button>
+              <button data-key="rate">Error rate</button>
+              <button data-key="cost">Cost</button>
+            </div>
+          </div>
+          <div id="plot" tabindex="0" role="group" aria-label="Daily trend. Use left and right keys to explore dates.">
+            <div id="chart"></div>
+            <output id="tooltip" hidden></output>
+          </div>
+        </section>
+        <section class="panel" id="attention" aria-live="polite"></section>
+      </div>
+      <section class="panel breakdown">
+        <div class="bar">
+          <h2>Service breakdown <span id="count"></span></h2>
+          <label class="bordered search"><i data-icon="search"></i><input id="query" type="search" aria-label="Search table by service or region" placeholder="Search services…"></label>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead><tr>
+              <th>Service</th><th>Region</th><th>Requests</th><th>Errors</th>
+              <th>Error rate</th><th title="Daily p95 on the last selected date">End-date p95</th><th>Cost</th>
+            </tr></thead>
+            <tbody id="services"></tbody>
+          </table>
+        </div>
+      </section>
+      <footer id="coverage"></footer>
+    </div>
+  </main>
+  <dialog id="dates" aria-labelledby="date-title">
+    <form id="date-form">
+      <div class="bar"><h2 id="date-title">Date range</h2><button type="button" class="close" aria-label="Close"><i data-icon="close"></i></button></div>
+      <div class="presets">
+        <button type="button" data-days="7">Last 7 days</button>
+        <button type="button" data-days="14">Last 14 days</button>
+        <button type="button" data-days="30">All dates</button>
+      </div>
+      <label>From<input required type="date" id="start"></label>
+      <label>Through<input required type="date" id="end"></label>
+      <button class="primary">Apply dates</button>
+    </form>
+  </dialog>
+  <dialog id="details" aria-labelledby="note-title">
+    <div class="bar"><h2 id="note-title">Data notes</h2><button class="close" aria-label="Close"><i data-icon="close"></i></button></div>
+    <p id="source"></p>
+    <ul id="issues"></ul>
+    <p>Error rate is total errors divided by total requests. Cost includes reported nonnegative amounts in USD. End-date p95 is the daily 95th percentile on the final selected day.</p>
+    <p>Needs attention highlights the largest error rate increase of at least 0.5 percentage points. It compares the last seven days with the seven before, or two shorter equal windows for shorter ranges. Both windows must be complete.</p>
+  </dialog>
+</body>
+</html>
